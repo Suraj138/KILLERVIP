@@ -1,0 +1,20 @@
+CRITICAL - 2025-09-10 14:16:51 --> Access denied for user 'aalyan_paid'@'localhost' (using password: YES)
+#0 /home/u603611739/domains/alokfashionhouse.shop/public_html/conn.php(8): mysqli_connect('localhost', 'aalyan_paid', 'aalyan_paid', 'aalyan_paid')
+#1 /home/u603611739/domains/alokfashionhouse.shop/public_html/app/Controllers/Auth.php(109): include('/home/u60361173...')
+#2 /home/u603611739/domains/alokfashionhouse.shop/public_html/app/Controllers/Auth.php(49): App\Controllers\Auth->login_action()
+#3 /home/u603611739/domains/alokfashionhouse.shop/public_html/vendor/codeigniter4/framework/system/CodeIgniter.php(824): App\Controllers\Auth->login()
+#4 /home/u603611739/domains/alokfashionhouse.shop/public_html/vendor/codeigniter4/framework/system/CodeIgniter.php(410): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#5 /home/u603611739/domains/alokfashionhouse.shop/public_html/vendor/codeigniter4/framework/system/CodeIgniter.php(318): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#6 /home/u603611739/domains/alokfashionhouse.shop/public_html/index.php(37): CodeIgniter\CodeIgniter->run()
+#7 {main}
+CRITICAL - 2025-09-10 14:18:09 --> Table 'u603611739_panel.credit' doesn't exist
+#0 /home/u603611739/domains/alokfashionhouse.shop/public_html/app/Views/User/dashboard.php(14): mysqli_query(Object(mysqli), 'SELECT * FROM c...')
+#1 /home/u603611739/domains/alokfashionhouse.shop/public_html/vendor/codeigniter4/framework/system/View/View.php(214): include('/home/u60361173...')
+#2 /home/u603611739/domains/alokfashionhouse.shop/public_html/vendor/codeigniter4/framework/system/View/View.php(217): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+#3 /home/u603611739/domains/alokfashionhouse.shop/public_html/vendor/codeigniter4/framework/system/Common.php(1097): CodeIgniter\View\View->render('User/dashboard', Array, true)
+#4 /home/u603611739/domains/alokfashionhouse.shop/public_html/app/Controllers/User.php(51): view('User/dashboard', Array)
+#5 /home/u603611739/domains/alokfashionhouse.shop/public_html/vendor/codeigniter4/framework/system/CodeIgniter.php(824): App\Controllers\User->index()
+#6 /home/u603611739/domains/alokfashionhouse.shop/public_html/vendor/codeigniter4/framework/system/CodeIgniter.php(410): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\User))
+#7 /home/u603611739/domains/alokfashionhouse.shop/public_html/vendor/codeigniter4/framework/system/CodeIgniter.php(318): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 /home/u603611739/domains/alokfashionhouse.shop/public_html/index.php(37): CodeIgniter\CodeIgniter->run()
+#9 {main}

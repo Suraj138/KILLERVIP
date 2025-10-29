@@ -1,0 +1,121 @@
+<style>
+    .custom-navbar {
+        background: rgba(0, 0, 0, 0.85) !important;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        border-bottom: 1px solid rgba(0, 255, 0, 0.3);
+    }
+    .navbar-brand {
+        color: #00ff00 !important;
+        font-weight: 600;
+        text-shadow: 0 0 10px #00ff00;
+    }
+    .nav-link {
+        color: rgba(0, 255, 0, 0.7) !important;
+        transition: all 0.3s ease-in-out;
+        font-weight: 500;
+    }
+    .nav-link:hover {
+        color: #00ff00 !important;
+        text-shadow: 0 0 10px #00ff00;
+        transform: translateY(-2px);
+    }
+    .dropdown-menu {
+        background-color: rgba(0, 0, 0, 0.95);
+        border: 1px solid rgba(0, 255, 0, 0.4);
+        box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+    }
+    .dropdown-item {
+        color: #00ff00 !important;
+        font-family: 'Fira Code', monospace;
+    }
+    .dropdown-item:hover {
+        background-color: rgba(0, 255, 0, 0.1);
+        color: #0f0 !important;
+        text-shadow: 0 0 8px #00ff00;
+    }
+    .dropdown-divider {
+        border-top: 1px solid rgba(0, 255, 0, 0.3);
+    }
+    .navbar-toggler {
+        border-color: rgba(0, 255, 0, 0.5);
+    }
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 255, 0, 0.7%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    .user-dropdown {
+        margin-left: auto;
+    }
+    .dropdown-menu-custom {
+        position: absolute;
+        right: 0;
+        left: auto !important;
+        min-width: 200px;
+    }
+</style>
+
+<header>
+  <nav class="navbar navbar-expand-md navbar-dark shadow-sm align-middle custom-navbar">
+        <div class="container px-3">
+            <a class="navbar-brand" href="<?= site_url() ?>">
+                <i class="bi bi-terminal text-success px-2"></i><?= BASE_NAME ?>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <?php if (session()->has('userid')) : ?>
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('keys') ?>">Keys</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('keys/generate') ?>">Generate</a>
+                        </li>
+                    </ul>
+                    
+                    <!-- Right side user dropdown -->
+                    <ul class="navbar-nav user-dropdown">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle pe-2"></i><?= getName($user) ?>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom" aria-labelledby="navbarDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="<?= site_url('settings') ?>">
+                                        <i class="bi bi-gear"></i> Settings
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <?php if (($user->level == 1) || ($user->level ==2)) : ?>
+                                    <li>
+                                        <a class="dropdown-item" href="<?= site_url('Server') ?>">
+                                            <i class="bi bi-controller"></i> Online System
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="<?= site_url('admin/manage-users') ?>">
+                                            <i class="bi bi-person-check"></i> Manage Users
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="<?= site_url('admin/create-referral') ?>">
+                                            <i class="bi bi-person-plus"></i> Create Referral
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                <?php endif; ?>
+                                <li>
+                                    <a class="dropdown-item" href="<?= site_url('logout') ?>">
+                                        <i class="bi bi-box-arrow-in-left"></i> Logout
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+            </div>
+        <?php endif; ?>
+        </div>
+    </nav>
+</header>
